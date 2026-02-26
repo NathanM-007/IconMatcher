@@ -1,14 +1,16 @@
 const container = document.getElementById("container");
 container.classList.add("container");
 
+const CDN = "https://cdn.jsdelivr.net/gh/NathanM-007/IconMatcher@main/Icons/";
+
 const icons = [
-    "Icons/like.png",
-    "Icons/music.png",
-    "Icons/sports.png",
-    "Icons/headset.png",
-    "Icons/notification.png",
-    "Icons/personal.png",
-    "Icons/search.png",
+    CDN + "like.png",
+    CDN + "music.png",
+    CDN + "sports.png",
+    CDN + "headset.png",
+    CDN + "notification.png",
+    CDN + "personal.png",
+    CDN + "search.png",
 ];
 
 const Clicked = document.getElementById("Clicked");
@@ -69,4 +71,5 @@ function Reset() {
         const newImgs = Math.floor(Math.random() * icons.length);
         img.src = icons[newImgs];
     });
+
 }
