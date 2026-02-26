@@ -1,0 +1,72 @@
+const container = document.getElementById("container");
+container.classList.add("container");
+
+const icons = [
+    "Icons/like.png",
+    "Icons/music.png",
+    "Icons/sports.png",
+    "Icons/headset.png",
+    "Icons/notification.png",
+    "Icons/personal.png",
+    "Icons/search.png",
+];
+
+const Clicked = document.getElementById("Clicked");
+let selected = [];
+let score = 0;
+
+
+for (let i = 0; i < 9; i++) {
+    const img = document.createElement("img");
+    img.classList.add("icon");
+
+    //getting a random image to fill in 
+    const random = Math.floor(Math.random() * icons.length);
+    img.src = icons[random];
+
+    container.appendChild(img);
+
+    img.addEventListener("click", () => {
+
+        if (img.classList.contains("selected")) return;
+
+        img.classList.add("selected");
+        selected.push(img.getAttribute("src"));
+
+        //win counter
+        if (selected.length === 3) {
+            const counter = document.getElementById("counter");
+
+            if (selected[0] === selected[1] && selected[1] === selected[2])
+            {
+                score++; 
+                counter.textContent = score; 
+            } 
+
+            //reset reaching 3 
+            selected = [];
+
+            const allImgs = document.querySelectorAll(".icon");
+
+            allImgs.forEach(image => {
+                image.classList.remove("selected");
+
+                const newImgs = Math.floor(Math.random() * icons.length);
+                image.src = icons[newImgs];
+            });
+        }
+    })
+}
+
+    //reset button
+function Reset() {
+    selected = [];
+    const allImgs = document.querySelectorAll(".icon");
+    allImgs.forEach(img => {
+        //remove style
+        img.classList.remove("selected");
+        //get new images
+        const newImgs = Math.floor(Math.random() * icons.length);
+        img.src = icons[newImgs];
+    });
+}
