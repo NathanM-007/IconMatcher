@@ -4,53 +4,170 @@
     font-weight:bold;
     color:white;
 }
+    /*Title*/
+#Title {
+    width: 40%;
+    margin: 20px auto;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 60px;
+    font-weight: 900;
+    letter-spacing: 6px;
+   
+    color: whitesmoke;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
 
+    background: grey;
+    border-radius: 25px;
+    border: 2px solid rgba(255,255,255,0.25);
+  
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+
+
+
+        /*background image*/
 #BGimg {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    object-fit: cover;
     z-index: -1;
+    filter: brightness(0.8);
+    animation: bgMove 30s linear infinite alternate;
+}
+@keyframes bgMove {
+    0% {transform: scale(1) translate(0px, 0px);}
+    50% {transform: scale(1.05) translate(-10px, -5px);}
+    100% {transform: scale(1.08) translate(10px, 5px);}
 }
 
 
+        /*Score Counter box*/
+#box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 30%;
+    margin: 20px auto;
+    padding: 12px 20px;
+    background: linear-gradient( rgba(255,255,255,0.35), rgba(255,255,255,0.1) );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+        /*Score*/
 #Score {
-    margin: 20px;
-    margin-left: 100px;
+    display: flex;
+    gap: 10px;
+    font-size: 22px;
+    color: black;
+}
+#counter {
+    font-weight: bold;
 }
 
-#btn{
-    position:absolute;
-    font-size:40px;
-    left:23.5%;
-    top:11%;
+        /*Reset*/
+#btn {
+    font-size: 18px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 2px solid black;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.container {
-    background-color: dimgrey;
-    margin: 50px;
-    margin-left: 100px;
+    #btn:hover {
+        background: black;
+        color: white;
+        transform: scale(1.05);
+    }
+
+
+    /*Icons go here*/
+#container {
+    background: linear-gradient( rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) );
+    backdrop-filter: blur(5px); 
+    -webkit-backdrop-filter: blur(10px);
+    border: 3px solid #0404043d; 
+    border-radius: 12px; 
+
+    outline: 20px solid #0404043d; 
+    outline-offset: 15px; 
+
+    margin: 50px auto;
     padding: 20px;
-    width: 40%;
-    height: 600px;
+    width: 30%;
+    height: 60%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
     gap: 10px;
-    justify-items: center; 
-    align-items: center; 
+    justify-items: center;
+    align-items: center;
 }
+
 
 .icon {
     width: 100px;
     height: 100px;
     object-fit: cover;
-    border: 4px solid black;
+    border: 3px solid black;
+    border-radius: 12px;
     padding: 6px;
-    transition: transform 0.1s ease-in
+    box-sizing: border-box;
+    transition: transform 0.1s ease-in;
+    animation: iconPop 0.35s ease-out;
 }
+@keyframes iconPop {
+    0% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/*animation delay*/
+.icon:nth-child(1) {
+    animation-delay: 0.05s;
+}
+.icon:nth-child(2) {
+    animation-delay: 0.1s;
+}
+.icon:nth-child(3) {
+    animation-delay: 0.15s;
+}
+.icon:nth-child(4) {
+    animation-delay: 0.2s;
+}
+.icon:nth-child(5) {
+    animation-delay: 0.25s;
+}
+.icon:nth-child(6) {
+    animation-delay: 0.3s;
+}
+.icon:nth-child(7) {
+    animation-delay: 0.35s;
+}
+.icon:nth-child(8) {
+    animation-delay: 0.4s;
+}
+.icon:nth-child(9) {
+    animation-delay: 0.45s;
+}
+
     .icon:hover {
         transform: scale(1.1);
     }
@@ -60,12 +177,41 @@
     background-color:green;
 }
 
+
+    /*Instructions*/
 #text {
-    background-color: grey;
-    padding: 20px;
-    border: 4px solid black;
     position: absolute;
+    top: 30%;
     right: 10%;
-    top: 20%;
-    width: 28%;
+    width: 260px;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: black;
+    background: linear-gradient( rgba(255,255,255,0.5), rgba(255,255,255,0.15) );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 14px;
+    border: 2px solid rgba(0,0,0,0.25);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+
+    /*Following Circles*/
+.circle {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(31, 0, 0, 1) 0%, rgba(59, 70, 102, 1) 80%);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity:0.5;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+}
+
+.small {
+    width: 10px;
+    height: 10px;
 }

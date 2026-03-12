@@ -5,11 +5,17 @@
     <link href="styles.css" rel="stylesheet" />
 </head>
 <body>
-<img id="BGimg" src="background.png"/>
+    <!--background image-->
+    <img id="BGimg" src="background.png" />
 
-      <!--Score Counter-->
-    <div id="Score">Score:<div id="counter">0</div></div>
-    <button id="btn" onclick="Reset()">Reset</button>
+    <!--Title-->
+    <div id="Title">ICON MATCHER!</div>
+
+    <!--Score Counter-->
+    <div id="box">
+        <div id="Score">Score:<div id="counter">0</div></div>
+        <button id="btn" onclick="Reset()">Reset</button>
+    </div>
 
     <!--Game box-->
     <div id="container">
@@ -18,8 +24,18 @@
     <!--Instructions-->
     <div id="text">
         Match 3 of the same pictures.
-        If none are available press the "Reset" button
+        <br />
+        <br />
+        Careful not to click too fast
+        As resetting with 1 selected loses points.
+        <br />
+        <br />
+        Just click reset before if 3 are not available :).
     </div>
+
+    <!--Circles-->
+    <div class="circle big"></div>
+    <div class="circle small"></div>
 
     <script src="script.js"></script>
 </body>
